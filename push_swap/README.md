@@ -19,3 +19,5 @@
 [Intoduction to Linked lists (video)](https://www.youtube.com/watch?v=uBZHMkpsTfg)
 
 [Stack](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))
+
+[](https://en.wikipedia.org/wiki/Insertion_sort)

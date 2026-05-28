@@ -1,0 +1,5 @@
+---
+triple:          'x86_64-apple-darwin'
+binary-path:     '/Users/megaman/Desktop/42projects/push_swap/push_swap/test_bin'
+relocations:     []
+...
