@@ -1,39 +1,46 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   swap.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: deboiech <deboiech@student.42berlin.de>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/28 14:20:36 by marvin            #+#    #+#             */
+/*   Updated: 2026/06/11 15:31:27 by deboiech         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-// sa (swap a): Swap the first 2 elements at the top of stack a.
-// Do nothing if there is only one element or none.
-// sb (swap b): Swap the first 2 elements at the top of stack b.
-// Do nothing if there is only one element or none.
-// ss : sa and sb at the same time.
-llist   **swap(llist **node)
+llist	**swap(llist **node)
 {
-    long    tmp;
+	long	tmp;
 
-    if (!node || !*node || !(*node)->next)
-        return (node);
-    tmp = (*node)->content;
-    (*node)->content = (*node)->next->content;
-    (*node)->next->content = tmp;
-    return (node);
+	if (!node || !*node || !(*node)->next)
+		return (node);
+	tmp = (*node)->content;
+	(*node)->content = (*node)->next->content;
+	(*node)->next->content = tmp;
+	return (node);
 }
 
-llist   **swap_a(llist **node)
+llist	**swap_a(llist **node)
 {
-    node = swap(node);
-    printf("sa\n");
-    return (node);
+	node = swap(node);
+	printf("sa\n");
+	return (node);
 }
 
-llist   **swap_b(llist **node)
+llist	**swap_b(llist **node)
 {
-    node = swap(node);
-    printf("sb\n");
-    return (node);
+	node = swap(node);
+	printf("sb\n");
+	return (node);
 }
 
-void    swap_swap(llist **astack, llist **bstack)
+void	swap_swap(llist **astack, llist **bstack)
 {
-    astack = swap(astack);
-    bstack = swap(bstack);
-    printf("ss\n");
+	swap(astack);
+	swap(bstack);
+	printf("ss\n");
 }

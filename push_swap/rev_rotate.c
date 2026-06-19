@@ -1,10 +1,16 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rev_rotate.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: deboiech <deboiech@student.42berlin.de>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/28 14:20:36 by marvin            #+#    #+#             */
+/*   Updated: 2026/06/11 15:31:27 by deboiech         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-// rra (reverse rotate a): Shift down all elements of stack a by 1.
-// The last element becomes the first one.
-// rrb (reverse rotate b): Shift down all elements of stack b by 1.
-// The last element becomes the first one.
-// rrr : rra and rrb at the same time.
+#include "push_swap.h"
 
 llist	**rev_rotate(llist **alist)
 {
@@ -15,39 +21,36 @@ llist	**rev_rotate(llist **alist)
 	if (!alist || !*alist || !(*alist)->next)
 		return (alist);
 	first = *alist;
-	last = first->previous;
-	if (!last)
-	{
-		last = first;
-		while (last->next)
-			last = last->next;
-	}
+	last = first;
+	while (last->next)
+		last = last->next;
 	if (last->previous)
 		last->previous->next = NULL;
 	last->next = first;
+	first->previous = last;
 	last->previous = NULL;
 	new_head = last;
 	*alist = new_head;
 	return (alist);
 }
 
-llist   **rev_ra(llist **alist)
+llist	**rev_ra(llist **alist)
 {
-    alist = rev_rotate(alist);
-    printf("rra\n");
-    return (alist);
+	rev_rotate(alist);
+	printf("rra\n");
+	return (alist);
 }
 
-llist   **rev_rb(llist **blist)
+llist	**rev_rb(llist **blist)
 {
-    blist = rev_rotate(blist);
-    printf("rrb\n");
-    return (blist);
+	rev_rotate(blist);
+	printf("rrb\n");
+	return (blist);
 }
 
-void   rev_rr(llist **alist, llist **blist)
+void	rev_rr(llist **alist, llist **blist)
 {
-    alist = rev_rotate(alist);
-    blist = rev_rotate(blist);
-    printf("rrr\n");
+	rev_rotate(alist);
+	rev_rotate(blist);
+	printf("rrr\n");
 }

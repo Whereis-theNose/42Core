@@ -1,52 +1,55 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rotate.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: deboiech <deboiech@student.42berlin.de>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/28 14:20:36 by marvin            #+#    #+#             */
+/*   Updated: 2026/06/11 15:31:27 by deboiech         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-// ra (rotate a): Shift up all elements of stack a by 1.
-// The first element becomes the last one.
-// rb (rotate b): Shift up all elements of stack b by 1.
-// The first element becomes the last one.
-// rr : ra and rb at the same time.
-llist   **rotate(llist **stack)
+llist	**rotate(llist **stack)
 {
-    llist   *first;
-    llist   *last;
+	llist	*first;
+	llist	*last;
 	llist	*new_head;
 
-	if(!stack || !*stack || !(*stack)->next)
+	if (!stack || !*stack || !(*stack)->next)
 		return (stack);
-    first = *stack;
-    new_head = first->next;
-	last = first->previous;
-	if (!last)
-	{
-		last = first;
-		while (last->next)
-			last = last->next;
-	}
+	first = *stack;
+	new_head = first->next;
+	last = first;
+	while (last->next)
+		last = last->next;
 	new_head->previous = NULL;
 	first->next = NULL;
 	first->previous = last;
 	last->next = first;
-    *stack = new_head;
+	*stack = new_head;
 	return (stack);
 }
 
-llist   **rotate_a(llist **a)
+llist	**rotate_a(llist **a)
 {
-    a = rotate(a);
-    printf("ra\n");
-    return (a);
+	rotate(a);
+	printf("ra\n");
+	return (a);
 }
 
 llist	**rotate_b(llist **b)
 {
-	b = rotate(b);
+	rotate(b);
 	printf("rb\n");
 	return (b);
 }
 
 void	rotate_rotate(llist **a, llist **b)
 {
-	a = rotate(a);
-	b = rotate(b);
+	rotate(a);
+	rotate(b);
 	printf("rr\n");
 }

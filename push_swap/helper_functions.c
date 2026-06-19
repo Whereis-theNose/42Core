@@ -6,39 +6,11 @@
 /*   By: deboiech <deboiech@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:20:36 by marvin            #+#    #+#             */
-/*   Updated: 2026/05/28 16:20:37 by deboiech         ###   ########.fr       */
+/*   Updated: 2026/06/11 15:18:25 by deboiech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	count_nodes(llist *head)
-{
-	int	count;
-
-	count = 0;
-	while (head)
-	{
-		count++;
-		head = head->next;
-	}
-	return (count);
-}
-
-long	get_element_at(llist *head, int index)
-{
-	int	i;
-
-	i = 0;
-	while (head && i < index)
-	{
-		head = head->next;
-		i++;
-	}
-	if (head)
-		return (head->content);
-	return (0);
-}
 
 long	median3(long a, long b, long c)
 {
@@ -65,23 +37,24 @@ int	partition(llist **a, llist **b, long pivot, int size)
 {
 	int	i;
 	int	pushed;
+
 	i = 0;
 	pushed = 0;
-    while (i < size)
+	while (i < size)
 	{
-		if (*a && (*a)->content < pivot)
+		if (*a && (*a)->content <= pivot)
 		{
-			b = push_b(a,b);
+			push_b(a, b);
 			pushed++;
 		}
-		else if (*a && (*a)->content >= pivot)
-			a = rotate(a);
+		else
+			rotate(a);
 		i++;
 	}
 	return (pushed);
 }
 
-void	quicksort_helper(llist	**a, llist **b, int size)
+void	quicksort_helper(llist **a, llist **b, int size)
 {
 	long	pivot;
 	long	first;
@@ -95,14 +68,81 @@ void	quicksort_helper(llist	**a, llist **b, int size)
 		return ;
 	first = get_element_at(*a, 0);
 	mid = get_element_at(*a, size / 2);
-	last = get_element_at(*a, size -1);
+	last = get_element_at(*a, size - 1);
 	pivot = median3(first, mid, last);
 	pushed = partition(a, b, pivot, size);
-	if (pushed > 0)
+	if (pushed > 1)
 		quicksort_helper(b, a, pushed);
-	if (size - pushed > 0)
-		quicksort_helper(a, b, size - pushed);
 	while (*b)
-		push_a(a,b);
+		push_a(a, b);
+	if (size - pushed > 1)
+		quicksort_helper(a, b, size - pushed);
 }
 
+int	find_min_index_quicksort(llist *a, int size)
+{
+	int		i;
+	long	min_val;
+	int		min_index;
+
+	min_val = LONG_MAX;
+	min_index = 0;
+	i = 0;
+	while (i < size)
+	{
+		if (get_element_at(a, i) < min_val)
+		{
+			min_val = get_element_at(a, i);
+			min_index = i;
+		}
+		i++;
+	}
+	return (min_index);
+}
+
+void	move_min_to_top(llist **a, int min_index, int size)
+{
+	int	i;
+
+	if (min_index <= size / 2)
+	{
+		i = 0;
+		while (i < min_index)
+		{
+			rotate_a(a);
+			i++;
+		}
+	}
+	else
+	{
+		i = 0;
+		while (i < size - min_index)
+		{
+			rev_ra(a);
+			i++;
+		}
+	}
+}
+
+void	quicksort(llist **a, llist **b)
+{
+	int	size;
+	int	min_index;
+
+	if (!a || !*a)
+		return ;
+	size = count_nodes(*a);
+	while (size > 3)
+	{
+		min_index = find_min_index_quicksort(*a, size);
+		move_min_to_top(a, min_index, size);
+		push_b(a, b);
+		size--;
+	}
+	if (size == 3)
+		sort_three(a);
+	else if (size == 2 && (*a)->content > (*a)->next->content)
+		swap_a(a);
+	while (*b)
+		push_a(a, b);
+}

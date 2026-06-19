@@ -6,37 +6,34 @@
 /*   By: deboiech <deboiech@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:20:36 by marvin            #+#    #+#             */
-/*   Updated: 2026/05/28 16:20:37 by deboiech         ###   ########.fr       */
+/*   Updated: 2026/06/11 15:31:24 by deboiech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-llist   **sort_three(llist **alist)
+llist	**sort_three(llist **alist)
 {
-    long a;
-    long b;
-    long c;
-
-    a = (*alist)->content;
-    b = (*alist)->next->content;
-    c = (*alist)->next->next->content;
-    if (a > b && b < c && a < c)
-        return (swap_a(alist));
-    if (a > b && b > c)
-    {
-        alist = swap_a(alist);           
-        return (rev_ra(alist));
-    }
-    if (a > b && b < c && a > c)
-        return (rotate_a(alist));
-    if (a < b && b > c && a < c)
-    {
-        alist = rev_ra(alist);            
-        return (swap_a(alist));
-    }
-    if (a < b && b > c && a > c)
-        return (rev_ra(alist));
-    return (alist);
+	long	a;
+	long	b;
+	long	c;
+	a = (*alist)->content;
+	b = (*alist)->next->content;
+	c = (*alist)->next->next->content;
+	if (a > b && b < c && a < c)
+		swap_a(alist);
+	else if (a > b && b > c)
+	{
+		swap_a(alist);
+		rev_ra(alist);
+	}
+	else if (a > b && b < c && a > c)
+		rotate_a(alist);
+	else if (a < b && b > c)
+	{
+		rev_ra(alist);
+		if ((*alist)->content > (*alist)->next->content)
+			swap_a(alist);
+	}
+	return (alist);
 }
-
