@@ -1,0 +1,25 @@
+PYTHON ?= python3
+MAP ?= maps/easy/01_linear_path.txt
+
+.PHONY: install run debug clean lint lint-strict
+
+install:
+	$(PYTHON) -m pip install flake8 mypy
+
+run:
+	$(PYTHON) pathfinder.py $(MAP)
+
+debug:
+	$(PYTHON) -m pdb pathfinder.py $(MAP)
+
+clean:
+	find . -name __pycache__ -type d -prune -exec rm -rf {} +
+	rm -rf .mypy_cache
+
+lint:
+	flake8 .
+	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+
+lint-strict:
+	flake8 .
+	mypy . --strict

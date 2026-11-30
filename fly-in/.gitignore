@@ -1,0 +1,4 @@
+*.tar.gz
+*subject.pdf
+__pycache__/
+.mypy_cache/
